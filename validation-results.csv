@@ -1,0 +1,5 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+V01,"Normal input (source case T08: reset=0, enable=1, input_a=1, input_b=1)",1,1,PASS,Boolean reference evaluation: NOT(0) AND 1 AND 1 AND 1 = 1; matches practice-data T08.
+V02,"Reset priority (source case T16: reset=1, enable=1, input_a=1, input_b=1)",0,0,PASS,Boolean reference evaluation: NOT(1) AND 1 AND 1 AND 1 = 0; reset forces output low.
+V03,Constraint violation (synthetic input_a=2; legal input range is 0 or 1),INVALID / REJECT,INVALID / REJECT,PASS,"Input-domain check rejects input_a=2 before Boolean evaluation; this is a documented data-validation rule, not an RTL output."
+V04,Missing input (synthetic input_b is blank),INVALID / REJECT,INVALID / REJECT,PASS,Required-field check rejects a blank input_b; missing values are not silently replaced.
